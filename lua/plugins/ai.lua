@@ -1,6 +1,7 @@
 return {
   -- {
   --   "piersolenski/wtf.nvim",
+  --   -- Delicious diagnostic debugging in Neovim
   --   dependencies = {
   --     "nvim-lua/plenary.nvim",
   --     "MunifTanjim/nui.nvim",
@@ -93,59 +94,64 @@ return {
   --     },
   --   },
   -- },
-  -- {
-  --   "zbirenbaum/copilot.lua",
-  --   dependencies = {
-  --     "copilotlsp-nvim/copilot-lsp", -- (optional) for NES functionality
-  --   },
-  --   cmd = "Copilot",
-  --   event = "InsertEnter",
-  --   config = function()
-  --     require("copilot").setup({
-  --       panel = {
-  --         enabled = true,
-  --         auto_refresh = false,
-  --         keymap = {
-  --           jump_prev = "[[",
-  --           jump_next = "]]",
-  --           accept = "<CR>",
-  --           refresh = "gr",
-  --           open = "<M-CR>"
-  --         },
-  --         layout = {
-  --           position = "bottom", -- | top | left | right | bottom |
-  --           ratio = 0.4
-  --         },
-  --       },
-  --       suggestion = {
-  --         enabled = true,
-  --         auto_trigger = false,
-  --         hide_during_completion = true,
-  --         debounce = 75,
-  --         trigger_on_accept = true,
-  --         keymap = {
-  --           accept = "<M-l>",
-  --           accept_word = false,
-  --           accept_line = false,
-  --           next = "<M-]>",
-  --           prev = "<M-[>",
-  --           dismiss = "<C-]>",
-  --         },
-  --       },
-  --       nes = {
-  --         enabled = false, -- requires copilot-lsp as a dependency
-  --         auto_trigger = false,
-  --         keymap = {
-  --           accept_and_goto = false,
-  --           accept = false,
-  --           dismiss = false,
-  --         },
-  --       },
-  --     })
-  --   end,
-  -- },
+  {
+    "github/copilot.vim"
+  },
+  {
+    "zbirenbaum/copilot.lua",
+    enabled = false,
+    dependencies = {
+      "copilotlsp-nvim/copilot-lsp", -- (optional) for NES functionality
+    },
+    cmd = "Copilot",
+    event = "InsertEnter",
+    config = function()
+      require("copilot").setup({
+        panel = {
+          enabled = true,
+          auto_refresh = false,
+          keymap = {
+            jump_prev = "[[",
+            jump_next = "]]",
+            accept = "<CR>",
+            refresh = "gr",
+            open = "<M-CR>"
+          },
+          layout = {
+            position = "bottom", -- | top | left | right | bottom |
+            ratio = 0.4
+          },
+        },
+        suggestion = {
+          enabled = true,
+          auto_trigger = false,
+          hide_during_completion = true,
+          debounce = 75,
+          trigger_on_accept = true,
+          keymap = {
+            accept = "<M-l>",
+            accept_word = false,
+            accept_line = false,
+            next = "<M-]>",
+            prev = "<M-[>",
+            dismiss = "<C-]>",
+          },
+        },
+        nes = {
+          enabled = false, -- requires copilot-lsp as a dependency
+          auto_trigger = false,
+          keymap = {
+            accept_and_goto = false,
+            accept = false,
+            dismiss = false,
+          },
+        },
+      })
+    end,
+  },
   {
     "CopilotC-Nvim/CopilotChat.nvim",
+    enabled = false,
     dependencies = {
       { "nvim-lua/plenary.nvim", branch = "master" },
     },

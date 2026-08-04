@@ -123,7 +123,7 @@ else
 end
 
 -- NEOVIM FUNCTION
-HorColort("default")
+-- HorColort("default")
 ----- light color -----
 -- Blue (but set bg to dark, wkwk)
 -- delek 
