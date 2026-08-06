@@ -54,37 +54,40 @@ return {
   --   }
   -- },
   {
+    'b0o/nvim-tree-preview.lua',
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      '3rd/image.nvim',
+    },
+    opts = {},
+  },
+  {
     'nvim-tree/nvim-tree.lua',
     version = '*',
     lazy = false,
     dependencies = {
       'nvim-tree/nvim-web-devicons',
       'b0o/nvim-tree-preview.lua',
-      dependencies = {
-        'nvim-lua/plenary.nvim',
-        '3rd/image.nvim', -- Optional, for previewing images
-      },
     },
     config = function()
-      local api = require('nvim-tree.api')
       vim.keymap.set('n', '<Leader>t', ':NvimTreeToggle<CR>', { desc = 'nvim-tree: Toggle' })
       vim.keymap.set('n', '<Leader>y', ':NvimTreeFindFileToggle<CR>', { desc = 'nvim-tree: Find and focus file' })
+
       require("nvim-tree").setup({
         view = {
           number = true,
           relativenumber = true,
         },
         on_attach = function(bufnr)
+          local api = require('nvim-tree.api')
+          local preview = require('nvim-tree-preview')
+
           -- default mappings
-          -- Important: When you supply an `on_attach` function, nvim-tree won't
-          -- automatically set up the default keymaps. To set up the default keymaps,
-          -- call the `default_on_attach` function. See `:help nvim-tree-quickstart-custom-mappings`.
           api.config.mappings.default_on_attach(bufnr)
 
           local function opts(desc)
             return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
           end
-          local preview = require('nvim-tree-preview')
 
           -- custom mappings
           vim.keymap.set('n', '?',  api.tree.toggle_help, opts('Help'))
@@ -239,6 +242,7 @@ return {
   },
   {
     "iamcco/markdown-preview.nvim",
+    enabled = false,
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     build = "cd app && npm install",
     init = function()
