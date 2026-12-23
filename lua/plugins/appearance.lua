@@ -96,7 +96,10 @@ return {
   { 'Mofiqul/dracula.nvim' },
   { 'EdenEast/nightfox.nvim' },
   { 'folke/tokyonight.nvim' },
-  { 'nyoom-engineering/oxocarbon.nvim' },
+  { 
+    'nyoom-engineering/oxocarbon.nvim',
+    build = false
+  },
   { 'dasupradyumna/midnight.nvim' },
   {'loctvl842/monokai-pro.nvim'},
   {'wuelnerdotexe/vim-enfocado'},
